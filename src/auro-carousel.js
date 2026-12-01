@@ -50,7 +50,7 @@ import tokensCss from "./styles/tokens.scss";
  * @attr {boolean} centerselected - Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.
  *
  * @slot - The elements to scroll through, such as `auro-pane` elements or images.
- * @slot ariaLabel - Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the deprecated `label` attribute, and takes priority over it when both are set.
+ * @slot ariaLabel - Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the `label` attribute. Takes priority over `label` when both are set.
  * @slot ariaLabel.scroll.left - Text that screen readers announce for the left scroll button, for example "Show earlier dates". Defaults to "Scroll left".
  * @slot ariaLabel.scroll.right - Text that screen readers announce for the right scroll button, for example "Show later dates". Defaults to "Scroll right".
  *
