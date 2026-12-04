@@ -197,11 +197,13 @@ describe("auro-carousel", () => {
     // The element needs a chance to change state
     await waitFor(() => expect(el.tabIndex).to.equal(-1), false);
     expect(el.getAttribute("aria-hidden")).to.equal("true");
+    expect(el.getAttribute("tindex")).to.equal("-1");
   }
 
   async function expectA11yPropertiesNotToBeSet(el) {
     await waitFor(() => expect(el.tabIndex).to.equal(0), false);
     expect(el.hasAttribute("aria-hidden")).to.be.false;
+    expect(el.hasAttribute("tindex")).to.be.false;
   }
 
   function scrollToEnd(el) {
