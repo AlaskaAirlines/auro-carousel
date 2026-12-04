@@ -311,12 +311,15 @@ export class AuroCarousel extends LitElement {
       const callback = (entries) => {
         // when the slotted element becomes visible, we want it to be tabbable and visible to assistive tech
         // otherwise, we remove it from the tab order and set aria-hidden
+        // tindex is auro-pane's tab-order attribute; panes ignore the host's tabindex.
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.removeAttribute("tabindex");
+            entry.target.removeAttribute("tindex");
             entry.target.removeAttribute("aria-hidden");
           } else {
             entry.target.setAttribute("tabindex", "-1");
+            entry.target.setAttribute("tindex", "-1");
             entry.target.setAttribute("aria-hidden", true);
           }
         });
