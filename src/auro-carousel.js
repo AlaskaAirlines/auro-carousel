@@ -123,6 +123,7 @@ export class AuroCarousel extends LitElement {
 
       /**
        * Sets how many pixels the carousel scrolls when someone selects the left or right button.
+       * @type {number | `${number}`}
        * @default 300
        */
       scrollDistance: {
@@ -382,13 +383,13 @@ export class AuroCarousel extends LitElement {
     let click = null;
 
     if (scrollRight) {
-      this.scrollCarousel(this.scrollDistance);
+      this.scrollCarousel(Number(this.scrollDistance));
       click = new CustomEvent("scrollRight", {
         bubbles: true,
         composed: true,
       });
     } else {
-      this.scrollCarousel(-1 * this.scrollDistance); // eslint-disable-line no-magic-numbers
+      this.scrollCarousel(-1 * Number(this.scrollDistance)); // eslint-disable-line no-magic-numbers
       click = new CustomEvent("scrollLeft", {
         bubbles: true,
         composed: true,
