@@ -54,6 +54,8 @@ describe("auro-carousel", () => {
   // Frameworks that set properties (React 19, Svelte, Vue) pass a quoted
   // value through as a string, bypassing the attribute converter, so both
   // forms must scroll by the same amount when set directly on the property.
+  // Only scrolling right broke with a string (`scrollLeft += "300"`
+  // concatenates); the left tests keep both directions covered.
   for (const value of [300, "300"]) {
     it(`scrolls right by a ${typeof value} scrollDistance set directly on the property`, async () => {
       const el = await getDefaultFixture();

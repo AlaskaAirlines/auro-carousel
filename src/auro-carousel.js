@@ -243,7 +243,8 @@ export class AuroCarousel extends LitElement {
    * @return {void}
    */
   scrollCarousel(num) {
-    this.carousel.scrollLeft += num;
+    // Convert first: `scrollLeft += "300"` would concatenate the string.
+    this.carousel.scrollLeft += Number(num);
   }
 
   /**
@@ -383,13 +384,13 @@ export class AuroCarousel extends LitElement {
     let click = null;
 
     if (scrollRight) {
-      this.scrollCarousel(Number(this.scrollDistance));
+      this.scrollCarousel(this.scrollDistance);
       click = new CustomEvent("scrollRight", {
         bubbles: true,
         composed: true,
       });
     } else {
-      this.scrollCarousel(-1 * Number(this.scrollDistance)); // eslint-disable-line no-magic-numbers
+      this.scrollCarousel(-1 * this.scrollDistance); // eslint-disable-line no-magic-numbers
       click = new CustomEvent("scrollLeft", {
         bubbles: true,
         composed: true,
