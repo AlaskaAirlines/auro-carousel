@@ -51,6 +51,32 @@ describe("auro-carousel", () => {
     expect(el.carousel.scrollLeft).to.equal(startScrollPosition - 300);
   });
 
+  // Frameworks that set properties (React 19, Svelte, Vue) pass a quoted
+  // value through as a string, bypassing the attribute converter, so both
+  // forms must scroll by the same amount when set directly on the property.
+  // Only scrolling right broke with a string (`scrollLeft += "300"`
+  // concatenates); the left tests keep both directions covered.
+  for (const value of [300, "300"]) {
+    it(`scrolls right by a ${typeof value} scrollDistance set directly on the property`, async () => {
+      const el = await getDefaultFixture();
+      el.scrollDistance = value;
+      await el.updateComplete;
+      el.carousel.scrollLeft = 10;
+      rightButton(el).click();
+      expect(el.carousel.scrollLeft).to.equal(310);
+    });
+
+    it(`scrolls left by a ${typeof value} scrollDistance set directly on the property`, async () => {
+      const el = await getDefaultFixture();
+      el.scrollDistance = value;
+      await el.updateComplete;
+      scrollToEnd(el);
+      const startScrollPosition = el.carousel.scrollLeft;
+      leftButton(el).click();
+      expect(el.carousel.scrollLeft).to.equal(startScrollPosition - 300);
+    });
+  }
+
   it("hides left button and focuses first element when scrolled to start", async () => {
     const el = await getDefaultFixture();
     // scroll position begins at 0, so scroll right and then back to trigger update

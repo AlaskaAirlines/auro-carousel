@@ -123,6 +123,7 @@ export class AuroCarousel extends LitElement {
 
       /**
        * Sets how many pixels the carousel scrolls when someone selects the left or right button.
+       * @type {number | `${number}`}
        * @default 300
        */
       scrollDistance: {
@@ -242,7 +243,8 @@ export class AuroCarousel extends LitElement {
    * @return {void}
    */
   scrollCarousel(num) {
-    this.carousel.scrollLeft += num;
+    // Convert first: `scrollLeft += "300"` would concatenate the string.
+    this.carousel.scrollLeft += Number(num);
   }
 
   /**
