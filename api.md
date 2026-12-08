@@ -13,12 +13,12 @@ Displays a group of elements, such as flight date options or images, in a horizo
 
 ### Properties and attributes
 
-| Properties     | Attributes     | Modifiers | Type    | Default | Description                                                                                                                                                                          |
-| -------------- | -------------- | --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| displayArrows  | displayarrows  |           | boolean |         | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
-| scrollDistance | scrolldistance |           | number  | `300`   | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
-| label          | label          |           | string  |         | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
-|                | centerselected |           | boolean |         | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
+| Properties     | Attributes     | Modifiers | Type                  | Default | Description                                                                                                                                                                          |
+| -------------- | -------------- | --------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| displayArrows  | displayarrows  |           | boolean               |         | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
+| scrollDistance | scrolldistance |           | number \| `${number}` | `300`   | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
+| label          | label          |           | string                |         | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
+|                | centerselected |           | boolean               |         | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
 
 ### Methods
 
