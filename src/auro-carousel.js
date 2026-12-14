@@ -59,8 +59,8 @@ import tokensCss from "./styles/tokens.scss";
  * @cssprop --ds-auro-carousel-gradient-color-one - Color at the outer edge of the fade shown beside each scroll button.
  * @cssprop --ds-auro-carousel-gradient-color-two - Color at the inner edge of the fade shown beside each scroll button.
  *
- * @event scrollRight - Dispatched when someone selects the right scroll button.
- * @event scrollLeft - Dispatched when someone selects the left scroll button.
+ * @event {Event} scrollRight - Dispatched when someone selects the right scroll button.
+ * @event {Event} scrollLeft - Dispatched when someone selects the left scroll button.
  */
 
 export class AuroCarousel extends LitElement {
