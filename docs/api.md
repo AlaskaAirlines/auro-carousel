@@ -8,14 +8,25 @@ Displays a group of elements, such as flight date options or images, in a horizo
 - **Custom scroll distance**: Sets how far each button press scrolls, in pixels, with `scrollDistance`.
 - **Accessible names**: Names the carousel and its scroll buttons through the `ariaLabel`, `ariaLabel.scroll.left`, and `ariaLabel.scroll.right` slots.
 
+**Example:**
+```html
+<auro-carousel>
+  <span slot="ariaLabel">Flight date options</span>
+  <span slot="ariaLabel.scroll.left">Show earlier dates</span>
+  <span slot="ariaLabel.scroll.right">Show later dates</span>
+  <auro-pane date="2020-10-10" price="$435"></auro-pane>
+  <auro-pane date="2020-10-11" price="$435"></auro-pane>
+</auro-carousel>
+```
+
 ### Properties and attributes
 
-| Properties     | Attributes     | Modifiers | Type                  | Default | Description                                                                                                                                                                          |
-| -------------- | -------------- | --------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| displayArrows  | displayarrows  |           | boolean               |         | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
-| scrollDistance | scrolldistance |           | number \| `${number}` | `300`   | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
-| label          | label          |           | string                |         | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
-|                | centerselected |           | boolean               |         | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
+| Properties     | Attributes     | Modifiers | Type                  | Default | Category | Description                                                                                                                                                                          |
+| -------------- | -------------- | --------- | --------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| displayArrows  | displayarrows  |           | boolean               |         | ui       | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
+| scrollDistance | scrolldistance |           | number \| `${number}` | `300`   | behavior | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
+| label          | label          |           | string                |         | a11y     | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
+|                | centerselected |           | boolean               |         |          | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
 
 ### Methods
 
@@ -35,12 +46,12 @@ Displays a group of elements, such as flight date options or images, in a horizo
 
 ### Slots
 
-| Name                   | Description                                                                                                                                                                                |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| (default)              | The elements to scroll through, such as `auro-pane` elements or images.                                                                                                                    |
-| ariaLabel              | Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the `label` attribute. Takes priority over `label` when both are set. |
-| ariaLabel.scroll.left  | Text that screen readers announce for the left scroll button, for example "Show earlier dates". Defaults to "Scroll left".                                                                 |
-| ariaLabel.scroll.right | Text that screen readers announce for the right scroll button, for example "Show later dates". Defaults to "Scroll right".                                                                 |
+| Name                   | Category | Description                                                                                                                                                                                |
+| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| (default)              | ui       | The elements to scroll through, such as `auro-pane` elements or images.                                                                                                                    |
+| ariaLabel              | a11y     | Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the `label` attribute. Takes priority over `label` when both are set. |
+| ariaLabel.scroll.left  | a11y     | Text that screen readers announce for the left scroll button, for example "Show earlier dates". Defaults to "Scroll left".                                                                 |
+| ariaLabel.scroll.right | a11y     | Text that screen readers announce for the right scroll button, for example "Show later dates". Defaults to "Scroll right".                                                                 |
 
 ### CSS shadow parts
 
