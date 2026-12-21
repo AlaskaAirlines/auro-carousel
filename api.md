@@ -11,14 +11,23 @@ Displays a group of elements, such as flight date options or images, in a horizo
 - **Custom scroll distance**: Sets how far each button press scrolls, in pixels, with `scrollDistance`.
 - **Accessible names**: Names the carousel and its scroll buttons through the `ariaLabel`, `ariaLabel.scroll.left`, and `ariaLabel.scroll.right` slots.
 
+**Example:**
+<pre class="language-html"><code class="language-html">&lt;auro-carousel&gt;
+  &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
+  &lt;span slot="ariaLabel.scroll.left"&gt;Show earlier dates&lt;/span&gt;
+  &lt;span slot="ariaLabel.scroll.right"&gt;Show later dates&lt;/span&gt;
+  &lt;auro-pane date="2020-10-10" price="$435"&gt;&lt;/auro-pane&gt;
+  &lt;auro-pane date="2020-10-11" price="$435"&gt;&lt;/auro-pane&gt;
+&lt;/auro-carousel&gt;</code></pre>
+
 ### Properties and attributes
 
-| Properties     | Attributes     | Modifiers | Type                  | Default | Description                                                                                                                                                                          |
-| -------------- | -------------- | --------- | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| displayArrows  | displayarrows  |           | boolean               |         | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
-| scrollDistance | scrolldistance |           | number \| `${number}` | `300`   | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
-| label          | label          |           | string                |         | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
-|                | centerselected |           | boolean               |         | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
+| Properties     | Attributes     | Modifiers | Type                  | Default | Category | Description                                                                                                                                                                          |
+| -------------- | -------------- | --------- | --------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| displayArrows  | displayarrows  |           | boolean               |         | ui       | Shows the left and right scroll buttons at all times, instead of hiding each one when the carousel can't scroll further in that direction. The buttons stay hidden on small screens. |
+| scrollDistance | scrolldistance |           | number \| `${number}` | `300`   | behavior | Sets how many pixels the carousel scrolls when someone selects the left or right button.                                                                                             |
+| label          | label          |           | string                |         | a11y     | Deprecated: Use the `ariaLabel` slot instead.<br>Sets the text that screen readers announce as the carousel's name.                                                                  |
+|                | centerselected |           | boolean               |         |          | Centers the carousel on the first element that has the `selected` attribute when the carousel first renders.                                                                         |
 
 ### Methods
 
@@ -38,12 +47,12 @@ Displays a group of elements, such as flight date options or images, in a horizo
 
 ### Slots
 
-| Name                   | Description                                                                                                                                                                                |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| (default)              | The elements to scroll through, such as `auro-pane` elements or images.                                                                                                                    |
-| ariaLabel              | Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the `label` attribute. Takes priority over `label` when both are set. |
-| ariaLabel.scroll.left  | Text that screen readers announce for the left scroll button, for example "Show earlier dates". Defaults to "Scroll left".                                                                 |
-| ariaLabel.scroll.right | Text that screen readers announce for the right scroll button, for example "Show later dates". Defaults to "Scroll right".                                                                 |
+| Name                   | Category | Description                                                                                                                                                                                |
+| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| (default)              | ui       | The elements to scroll through, such as `auro-pane` elements or images.                                                                                                                    |
+| ariaLabel              | a11y     | Text that screen readers announce as the carousel's name, for example "Flight date options". Required unless you set the `label` attribute. Takes priority over `label` when both are set. |
+| ariaLabel.scroll.left  | a11y     | Text that screen readers announce for the left scroll button, for example "Show earlier dates". Defaults to "Scroll left".                                                                 |
+| ariaLabel.scroll.right | a11y     | Text that screen readers announce for the right scroll button, for example "Show later dates". Defaults to "Scroll right".                                                                 |
 
 ### CSS shadow parts
 
@@ -58,6 +67,8 @@ Displays a group of elements, such as flight date options or images, in a horizo
 | --ds-auro-carousel-gradient-color-one | Color at the outer edge of the fade shown beside each scroll button. |
 | --ds-auro-carousel-gradient-color-two | Color at the inner edge of the fade shown beside each scroll button. |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -87,7 +98,6 @@ Displays a group of elements, such as flight date options or images, in a horizo
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;auro-pane date="2020-10-10" price="$435"&gt;&lt;/auro-pane&gt;
@@ -140,7 +150,6 @@ Add the `centerSelected` attribute to scroll the first element with the `selecte
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/center-selected.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/center-selected.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel centerSelected&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;auro-pane date="2020-10-10" price="$435"&gt;&lt;/auro-pane&gt;
@@ -205,7 +214,6 @@ Add the `displayArrows` attribute to always show the left and right scroll butto
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/display-arrows.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/display-arrows.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel displayArrows&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;auro-pane date="2021-10-01"&gt;&lt;/auro-pane&gt;
@@ -270,7 +278,6 @@ Use the `scrollDistance` attribute to set how many pixels the carousel scrolls w
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/scroll-distance.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/scroll-distance.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel scrollDistance="200"&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;auro-pane date="2020-10-10" price="$435"&gt;&lt;/auro-pane&gt;
@@ -339,7 +346,6 @@ This example doesn't use `centerSelected`, so it doesn't center the selected pan
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/center-element.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/center-element.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel id="centerElement"&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;auro-pane date="2021-10-01"&gt;&lt;/auro-pane&gt;
@@ -374,7 +380,6 @@ This example doesn't use `centerSelected`, so it doesn't center the selected pan
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/center-element.js) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/center-element.js -->
-
 <pre class="language-js"><code class="language-js">// Vanilla JS example
 // -------------------------
 &#10;export function centerElementExample() {
@@ -393,7 +398,6 @@ This example doesn't use `centerSelected`, so it doesn't center the selected pan
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/center-element-react.js) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/center-element-react.js -->
-
 <pre class="language-js"><code class="language-js">// React example
 // -------------------------
 &#10;const days = [...Array(28).keys()];
@@ -455,7 +459,6 @@ Use the `ariaLabel`, `ariaLabel.scroll.left`, and `ariaLabel.scroll.right` slots
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/aria-label-slots.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/aria-label-slots.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-carousel centerSelected&gt;
   &lt;span slot="ariaLabel"&gt;Flight date options&lt;/span&gt;
   &lt;span slot="ariaLabel.scroll.left"&gt;Show earlier dates&lt;/span&gt;
@@ -489,10 +492,10 @@ Change the values of the following CSS custom properties to restyle the componen
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "./../node_modules/@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-carousel-gradient-color-one: var(--ds-basic-color-surface-default, #{v.$ds-basic-color-surface-default});
   --ds-auro-carousel-gradient-color-two: transparent;
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
